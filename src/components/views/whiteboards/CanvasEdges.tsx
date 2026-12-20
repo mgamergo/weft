@@ -202,7 +202,7 @@ export function CanvasEdges({
             {edge.label && (
               <span
                 className={cn(
-                  "cursor-pointer rounded-full border px-2 py-0.5 text-[11px] font-medium shadow-xs backdrop-blur-sm transition select-none",
+                  "cursor-pointer whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium shadow-xs backdrop-blur-sm transition select-none",
                   isSelected
                     ? "border-indigo-500 bg-indigo-600 text-white"
                     : "border-[var(--weft-border-strong)] bg-[var(--weft-surface)]/95 text-[var(--weft-ink-secondary)] hover:border-indigo-400 hover:text-[var(--weft-ink)]"

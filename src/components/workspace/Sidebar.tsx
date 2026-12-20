@@ -72,6 +72,9 @@ export function Sidebar() {
     activeView,
     setActiveView,
     openObject,
+    closeObject,
+    setActiveBoardId,
+    setActiveTypeFilter,
     jumpToBoard,
     setCommandOpen,
     setCaptureOpen,
@@ -107,6 +110,9 @@ export function Sidebar() {
     setResetting(true);
     try {
       await ensureSeeded({ todayStr, forceReset: true });
+      closeObject();
+      setActiveBoardId(null);
+      setActiveTypeFilter(null);
     } finally {
       setResetting(false);
     }

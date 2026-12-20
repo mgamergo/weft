@@ -126,8 +126,12 @@ export function computeEdgeCurve(
   let c2x: number;
   let c2y: number;
 
+  // Mind-map edges prefer horizontal branching when separated horizontally,
+  // but route cleanly vertically when cards are stacked directly above/below.
   const useHorizontal =
-    style === "mindmap" || Math.abs(dx) * 0.85 >= Math.abs(dy);
+    style === "mindmap"
+      ? Math.abs(dx) >= source.width * 0.35 || Math.abs(dy) < 48
+      : Math.abs(dx) * 0.85 >= Math.abs(dy);
 
   if (useHorizontal) {
     const goingRight = dx >= 0;

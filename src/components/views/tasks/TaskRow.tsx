@@ -260,7 +260,7 @@ export function TaskRow({
 
         {/* Quick hover actions toolbar */}
         {!isDone && (
-          <div className="mt-2 flex flex-wrap items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+          <div className="mt-0 flex max-h-0 flex-wrap items-center gap-1 overflow-hidden opacity-0 transition-all duration-150 group-hover:mt-2 group-hover:max-h-12 group-hover:opacity-100 group-focus-within:mt-2 group-focus-within:max-h-12 group-focus-within:opacity-100">
             <button
               type="button"
               onClick={(e) => {

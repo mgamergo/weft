@@ -498,7 +498,7 @@ export function HorizonsView() {
               <div
                 key={col.id}
                 data-testid={`horizon-col-${col.id}`}
-                className="flex h-full min-w-[272px] flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--weft-border)] bg-[var(--weft-surface-muted)]/50"
+                className="flex h-full min-w-[214px] flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--weft-border)] bg-[var(--weft-surface-muted)]/50"
               >
                 <div
                   className={cn("h-[3px] w-full bg-gradient-to-r", col.accentGradient)}
@@ -517,7 +517,7 @@ export function HorizonsView() {
             ))}
           </div>
         ) : (
-          <div className="flex h-full w-full min-w-[1400px] gap-3">
+          <div className="flex h-full w-full min-w-[1110px] gap-2.5">
             {HORIZON_COLUMNS.map((col) => {
               const rawItems = data.columns[col.id];
               const visibleItems = hideCompleted

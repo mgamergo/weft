@@ -152,7 +152,7 @@ export function HorizonColumn({
       onDragLeave={(e) => onDragLeaveColumn(e, config.id)}
       onDrop={(e) => onDropOnColumn(e, config.id)}
       className={cn(
-        "relative flex h-full min-w-[272px] flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--weft-border)] bg-[var(--weft-surface-muted)]/55 transition-all duration-150",
+        "relative flex h-full min-w-[214px] flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--weft-border)] bg-[var(--weft-surface-muted)]/55 transition-all duration-150",
         isValidDropTarget && ["ring-2 shadow-lg", config.dropRing, config.dropBg]
       )}
     >

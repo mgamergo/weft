@@ -129,7 +129,7 @@ export function HorizonCard({
         }
       }}
       className={cn(
-        "group relative cursor-pointer overflow-hidden rounded-xl border text-left transition-all duration-200 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--weft-accent)]",
+        "group relative shrink-0 cursor-pointer overflow-hidden rounded-xl border text-left transition-all duration-200 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--weft-accent)]",
         isGoal
           ? "border-[var(--weft-border)] bg-[var(--weft-surface)] pl-3.5 pr-3 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[var(--weft-border-strong)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
           : "border-[var(--weft-border)] bg-[var(--weft-surface)] px-3 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[var(--weft-border-strong)] hover:shadow-[0_3px_10px_rgba(0,0,0,0.05)]",

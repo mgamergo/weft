@@ -64,9 +64,15 @@ export function ObjectsView() {
     useWorkspace();
 
   const types = useQuery(api.types.list, {});
+  const effectiveTypeFilter =
+    activeTypeFilter &&
+    types !== undefined &&
+    !types.some((t) => t.slug === activeTypeFilter)
+      ? null
+      : activeTypeFilter;
   const objects = useQuery(api.objects.listAll, {
     todayStr,
-    typeSlug: activeTypeFilter ?? undefined,
+    typeSlug: effectiveTypeFilter ?? undefined,
   });
 
   const createObject = useMutation(api.objects.create);
@@ -95,8 +101,9 @@ export function ObjectsView() {
   }, [typeList]);
 
   const selectedType = useMemo(
-    () => (activeTypeFilter ? typeMap.get(activeTypeFilter) ?? null : null),
-    [activeTypeFilter, typeMap]
+    () =>
+      effectiveTypeFilter ? typeMap.get(effectiveTypeFilter) ?? null : null,
+    [effectiveTypeFilter, typeMap]
   );
 
   const totalCount = useMemo(
@@ -226,7 +233,7 @@ export function ObjectsView() {
       <TypeRail
         types={typeList}
         totalCount={totalCount}
-        activeTypeFilter={activeTypeFilter}
+        activeTypeFilter={effectiveTypeFilter}
         onSelectType={handleSelectType}
         onOpenNewType={() => setNewTypeOpen(true)}
       />

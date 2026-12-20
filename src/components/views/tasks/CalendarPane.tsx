@@ -833,10 +833,15 @@ export function CalendarPane({
                           <div
                             className={cn(
                               "flex min-h-0 flex-1 flex-col pl-2.5 pr-1.5",
-                              isCompactBlock ? "justify-center py-0.5" : "py-1.5"
+                              isCompactBlock ? "justify-center py-0" : "py-1.5"
                             )}
                           >
-                            <div className="flex items-start gap-1.5">
+                            <div
+                              className={cn(
+                                "flex gap-1.5",
+                                isCompactBlock ? "items-center" : "items-start"
+                              )}
+                            >
                               {/* Checkbox */}
                               <button
                                 type="button"
@@ -850,7 +855,8 @@ export function CalendarPane({
                                   onToggleComplete(task._id);
                                 }}
                                 className={cn(
-                                  "mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition",
+                                  "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition",
+                                  !isCompactBlock && "mt-0.5",
                                   isDone
                                     ? "border-emerald-500 bg-emerald-500 text-white"
                                     : "border-[var(--weft-border-strong)] bg-[var(--weft-surface)] hover:border-indigo-500"

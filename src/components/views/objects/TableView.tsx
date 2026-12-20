@@ -52,35 +52,35 @@ export function TableView({
       className="h-full overflow-auto px-5 py-4"
     >
       <div className="overflow-x-auto rounded-2xl border border-[var(--weft-border)] bg-[var(--weft-surface)] shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-        <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+        <table className="w-full min-w-[740px] border-collapse text-left text-xs">
           <thead>
             <tr className="border-b border-[var(--weft-border)] bg-[var(--weft-surface-muted)]/75 text-[11px] font-semibold uppercase tracking-wider text-[var(--weft-ink-muted)]">
-              <th className="sticky top-0 z-10 min-w-[260px] bg-[var(--weft-surface-muted)]/95 px-3.5 py-2.5 backdrop-blur-xs">
+              <th className="sticky top-0 z-10 min-w-[220px] max-w-[300px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 backdrop-blur-xs">
                 Title
               </th>
-              <th className="sticky top-0 z-10 w-[124px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 backdrop-blur-xs">
+              <th className="sticky top-0 z-10 w-[104px] bg-[var(--weft-surface-muted)]/95 px-2.5 py-2.5 backdrop-blur-xs">
                 Type
               </th>
-              <th className="sticky top-0 z-10 w-[132px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 backdrop-blur-xs">
+              <th className="sticky top-0 z-10 w-[116px] bg-[var(--weft-surface-muted)]/95 px-2.5 py-2.5 backdrop-blur-xs">
                 Status
               </th>
               {customProps.map((prop) => (
                 <th
                   key={prop.key}
-                  className="sticky top-0 z-10 min-w-[130px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 backdrop-blur-xs"
+                  className="sticky top-0 z-10 min-w-[120px] bg-[var(--weft-surface-muted)]/95 px-2.5 py-2.5 backdrop-blur-xs"
                 >
                   <span className="inline-flex items-center gap-1">
                     {prop.label}
                   </span>
                 </th>
               ))}
-              <th className="sticky top-0 z-10 min-w-[140px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 backdrop-blur-xs">
+              <th className="sticky top-0 z-10 w-[148px] bg-[var(--weft-surface-muted)]/95 px-2.5 py-2.5 backdrop-blur-xs">
                 Goal
               </th>
-              <th className="sticky top-0 z-10 w-[86px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 text-center backdrop-blur-xs">
+              <th className="sticky top-0 z-10 w-[68px] bg-[var(--weft-surface-muted)]/95 px-2 py-2.5 text-center backdrop-blur-xs">
                 Boards
               </th>
-              <th className="sticky top-0 z-10 min-w-[150px] bg-[var(--weft-surface-muted)]/95 px-3 py-2.5 backdrop-blur-xs">
+              <th className="sticky top-0 z-10 min-w-[125px] bg-[var(--weft-surface-muted)]/95 px-2.5 py-2.5 backdrop-blur-xs">
                 Tags
               </th>
             </tr>
@@ -101,7 +101,7 @@ export function TableView({
                   className="group cursor-pointer transition-colors hover:bg-[var(--weft-surface-hover)]/65"
                 >
                   {/* Title */}
-                  <td className="px-3.5 py-2.5">
+                  <td className="max-w-[280px] px-3 py-2.5">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <button
                         type="button"
@@ -157,7 +157,7 @@ export function TableView({
                   </td>
 
                   {/* Type Badge */}
-                  <td className="px-3 py-2.5">
+                  <td className="px-2.5 py-2.5">
                     <span
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap",
@@ -174,7 +174,7 @@ export function TableView({
 
                   {/* Inline Status Pill */}
                   <td
-                    className="px-3 py-2.5"
+                    className="px-2.5 py-2.5"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="relative inline-flex items-center">
@@ -223,7 +223,7 @@ export function TableView({
                   ))}
 
                   {/* Goal Pill */}
-                  <td className="px-3 py-2.5">
+                  <td className="px-2.5 py-2.5">
                     {obj.goalTitle && obj.goalId ? (
                       <button
                         type="button"
@@ -232,7 +232,7 @@ export function TableView({
                           onOpenObject(obj.goalId!);
                         }}
                         className={cn(
-                          "inline-flex max-w-[160px] items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition hover:brightness-95",
+                          "inline-flex max-w-[136px] items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition hover:brightness-95",
                           goalStyle.badge
                         )}
                         title={obj.goalTitle}
@@ -246,7 +246,7 @@ export function TableView({
                   </td>
 
                   {/* Boards Count */}
-                  <td className="px-3 py-2.5 text-center">
+                  <td className="px-2 py-2.5 text-center">
                     {obj.boardCount > 0 ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-[var(--weft-border)] bg-[var(--weft-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--weft-ink-secondary)]">
                         <LayoutGrid className="h-3 w-3 text-indigo-500" />
