@@ -588,7 +588,7 @@ export const ensureSeeded = mutation({
       updatedAt: now - 3600000 * 4,
     });
 
-    const bookmarkHepta = await ctx.db.insert("objects", {
+    await ctx.db.insert("objects", {
       title: "Heptabase: Visual Knowledge Management Whitepaper",
       typeSlug: "bookmark",
       kind: "bookmark",
@@ -697,7 +697,7 @@ export const ensureSeeded = mutation({
       updatedAt: now - 3600000 * 2,
     });
 
-    const task4 = await ctx.db.insert("objects", {
+    await ctx.db.insert("objects", {
       title: "12 km steady afternoon run along river loop",
       typeSlug: "task",
       kind: "reminder",
@@ -725,7 +725,7 @@ export const ensureSeeded = mutation({
       updatedAt: now - 3600000 * 3,
     });
 
-    const task5 = await ctx.db.insert("objects", {
+    await ctx.db.insert("objects", {
       title: "Review Amplenote Task Score edge cases for Hide-Until",
       typeSlug: "task",
       kind: "todo",
@@ -753,7 +753,7 @@ export const ensureSeeded = mutation({
       updatedAt: now - 3600000 * 12,
     });
 
-    const task6 = await ctx.db.insert("objects", {
+    await ctx.db.insert("objects", {
       title: "Order replacement espresso filter baskets",
       typeSlug: "task",
       kind: "todo",
@@ -777,7 +777,7 @@ export const ensureSeeded = mutation({
       updatedAt: now - 3600000 * 5,
     });
 
-    const task7 = await ctx.db.insert("objects", {
+    await ctx.db.insert("objects", {
       title: "Draft changelog post for v1 launch week",
       typeSlug: "task",
       kind: "todo",
@@ -1202,7 +1202,7 @@ export const ensureSeeded = mutation({
       collapsed: false,
       zIndex: 5,
     });
-    const rLocal = await ctx.db.insert("boardPlacements", {
+    await ctx.db.insert("boardPlacements", {
       boardId: boardResearch,
       objectId: bookmarkLocalFirst,
       x: 790,

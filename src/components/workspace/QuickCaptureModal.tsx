@@ -28,9 +28,15 @@ const KINDS: Array<{ id: CaptureKind; label: string; icon: typeof CheckSquare }>
 ];
 
 export function QuickCaptureModal() {
-  const { captureOpen, setCaptureOpen, todayStr, openObject } = useWorkspace();
+  const { captureOpen } = useWorkspace();
+  if (!captureOpen) return null;
+  return <QuickCaptureDialog />;
+}
+
+function QuickCaptureDialog() {
+  const { setCaptureOpen, todayStr, openObject } = useWorkspace();
   const createObject = useMutation(api.objects.create);
-  const allObjects = useQuery(api.objects.listAll, captureOpen ? { todayStr } : "skip");
+  const allObjects = useQuery(api.objects.listAll, { todayStr });
 
   const [text, setText] = useState("");
   const [kind, setKind] = useState<CaptureKind>("todo");
@@ -43,18 +49,9 @@ export function QuickCaptureModal() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (captureOpen) {
-      setText("");
-      setKind("todo");
-      setUrgent(false);
-      setImportant(false);
-      setGoalId("");
-      setScheduledDate(todayStr);
-      setTimeout(() => inputRef.current?.focus(), 20);
-    }
-  }, [captureOpen, todayStr]);
-
-  if (!captureOpen) return null;
+    const id = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const goals = (allObjects ?? []).filter(
     (o) => o.kind === "goal" || o.typeSlug === "goal"

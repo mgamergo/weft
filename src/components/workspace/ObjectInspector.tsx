@@ -78,24 +78,69 @@ export function ObjectInspector() {
   const placeObject = useMutation(api.whiteboards.placeObject);
 
   const [expanded, setExpanded] = useState(false);
-  const [titleDraft, setTitleDraft] = useState("");
-  const [bodyDraft, setBodyDraft] = useState("");
-  const [urlDraft, setUrlDraft] = useState("");
+  const [drafts, setDrafts] = useState<{
+    id: string;
+    title: string;
+    body: string;
+    url: string;
+  } | null>(null);
   const [tagInput, setTagInput] = useState("");
   const [inlineTaskTitle, setInlineTaskTitle] = useState("");
   const [showBoardPicker, setShowBoardPicker] = useState(false);
   const [showLinkPicker, setShowLinkPicker] = useState(false);
   const [showScoreDetails, setShowScoreDetails] = useState(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const obj = detail?.object;
 
-  useEffect(() => {
-    if (obj) {
-      setTitleDraft(obj.title);
-      setBodyDraft(obj.body);
-      setUrlDraft(obj.url ?? "");
-    }
-  }, [obj?._id, obj?.title, obj?.body, obj?.url]);
+  const titleDraft = obj
+    ? drafts?.id === obj._id
+      ? drafts.title
+      : obj.title
+    : "";
+  const bodyDraft = obj
+    ? drafts?.id === obj._id
+      ? drafts.body
+      : obj.body
+    : "";
+  const urlDraft = obj
+    ? drafts?.id === obj._id
+      ? drafts.url
+      : (obj.url ?? "")
+    : "";
+
+  const setTitleDraft = (val: string) => {
+    if (!obj) return;
+    setDrafts({
+      id: obj._id,
+      title: val,
+      body: bodyDraft,
+      url: urlDraft,
+    });
+  };
+  const setBodyDraft = (val: string) => {
+    if (!obj) return;
+    setDrafts({
+      id: obj._id,
+      title: titleDraft,
+      body: val,
+      url: urlDraft,
+    });
+  };
+  const setUrlDraft = (val: string) => {
+    if (!obj) return;
+    setDrafts({
+      id: obj._id,
+      title: titleDraft,
+      body: bodyDraft,
+      url: val,
+    });
+  };
 
   if (!selectedObjectId) return null;
 
@@ -114,7 +159,7 @@ export function ObjectInspector() {
     obj.kind === "todo" || obj.kind === "reminder" || obj.typeSlug === "task";
   const isGoal = obj.kind === "goal" || obj.typeSlug === "goal";
   const typeColor = getColorStyle(detail.typeDef?.color ?? obj.color);
-  const isHidden = Boolean(obj.hideUntil && obj.hideUntil > Date.now());
+  const isHidden = Boolean(obj.hideUntil && obj.hideUntil > nowMs);
 
   const saveTitle = () => {
     const trimmed = titleDraft.trim();

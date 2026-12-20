@@ -58,7 +58,13 @@ export function WorkspaceProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [activeView, setActiveViewState] = useState<ActiveView>("today");
+  const [activeView, setActiveViewState] = useState<ActiveView>(() => {
+    if (typeof window === "undefined") return "today";
+    const v = new URLSearchParams(window.location.search).get(
+      "view"
+    ) as ActiveView | null;
+    return v && VALID_VIEWS.includes(v) ? v : "today";
+  });
   const [selectedObjectId, setSelectedObjectId] =
     useState<Id<"objects"> | null>(null);
   const [activeBoardId, setActiveBoardId] = useState<Id<"whiteboards"> | null>(
@@ -69,27 +75,16 @@ export function WorkspaceProvider({
   const [captureOpen, setCaptureOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [todayStr, setTodayStr] = useState<string>(() => getTodayStr());
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    return localStorage.getItem("weft-theme") === "dark" ? "dark" : "light";
+  });
+  const todayStr = useMemo(() => getTodayStr(), []);
 
-  // Sync initial view, todayStr & theme from URL / localStorage
+  // Sync theme class with DOM
   useEffect(() => {
-    setTodayStr(getTodayStr());
-    const params = new URLSearchParams(window.location.search);
-    const v = params.get("view") as ActiveView | null;
-    if (v && VALID_VIEWS.includes(v)) {
-      setActiveViewState(v);
-    }
-
-    const savedTheme = localStorage.getItem("weft-theme");
-    if (savedTheme === "dark") {
-      setTheme("dark");
-      document.documentElement.classList.add("dark");
-    } else {
-      setTheme("light");
-      document.documentElement.classList.remove("dark");
-    }
-  }, []);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   const setActiveView = useCallback((view: ActiveView) => {
     setActiveViewState(view);

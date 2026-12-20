@@ -28,8 +28,13 @@ interface PaletteItem {
 }
 
 export function CommandPalette() {
+  const { commandOpen } = useWorkspace();
+  if (!commandOpen) return null;
+  return <CommandPaletteDialog />;
+}
+
+function CommandPaletteDialog() {
   const {
-    commandOpen,
     setCommandOpen,
     setActiveView,
     openObject,
@@ -44,19 +49,16 @@ export function CommandPalette() {
   const [cursor, setCursor] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const objects = useQuery(
-    api.objects.listAll,
-    commandOpen ? { todayStr, search: query || undefined } : "skip"
-  );
-  const boards = useQuery(api.whiteboards.list, commandOpen ? {} : "skip");
+  const objects = useQuery(api.objects.listAll, {
+    todayStr,
+    search: query || undefined,
+  });
+  const boards = useQuery(api.whiteboards.list, {});
 
   useEffect(() => {
-    if (commandOpen) {
-      setQuery("");
-      setCursor(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
-    }
-  }, [commandOpen]);
+    const id = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const items = useMemo<PaletteItem[]>(() => {
     const q = query.trim().toLowerCase();
@@ -167,11 +169,7 @@ export function CommandPalette() {
     toggleTheme,
   ]);
 
-  useEffect(() => {
-    setCursor(0);
-  }, [query]);
-
-  if (!commandOpen) return null;
+  const safeCursor = Math.min(cursor, Math.max(0, items.length - 1));
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
@@ -180,9 +178,9 @@ export function CommandPalette() {
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setCursor((c) => Math.max(0, c - 1));
-    } else if (e.key === "Enter" && items[cursor]) {
+    } else if (e.key === "Enter" && items[safeCursor]) {
       e.preventDefault();
-      items[cursor].onSelect();
+      items[safeCursor].onSelect();
     }
   };
 
@@ -204,7 +202,10 @@ export function CommandPalette() {
             data-testid="command-palette-input"
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setCursor(0);
+            }}
             placeholder="Search objects, whiteboards, or jump to a view…"
             className="flex-1 bg-transparent text-sm text-[var(--weft-ink)] outline-none placeholder:text-[var(--weft-ink-muted)]"
           />
@@ -227,7 +228,7 @@ export function CommandPalette() {
                 onMouseEnter={() => setCursor(idx)}
                 className={cn(
                   "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition",
-                  idx === cursor
+                  idx === safeCursor
                     ? "bg-[var(--weft-accent-soft)] text-[var(--weft-ink)]"
                     : "text-[var(--weft-ink-secondary)]"
                 )}
